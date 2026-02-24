@@ -1,18 +1,79 @@
-# React + Vite
+# Todo AI App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A todo app built with React and Vite that lets you add, edit, and remove tasks, with an **AI-powered “Suggest next todo”** feature using OpenAI.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Add** – Create new todos (Enter or Add button)
+- **Edit** – Change any todo inline (Edit → Save / Cancel)
+- **Remove** – Delete a todo
+- **Suggest next todo** – Sends your current list to OpenAI and suggests a logical next task; you can Add or Dismiss
 
-## React Compiler
+## Tech stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Frontend:** React 19, Vite 7
+- **Backend:** Node.js, Express (proxy for OpenAI so the API key stays server-side)
+- **AI:** OpenAI API (gpt-4o-mini) for suggestions
 
-Note: This will impact Vite dev & build performances.
+## Prerequisites
 
-## Expanding the ESLint configuration
+- Node.js 18+
+- An [OpenAI API key](https://platform.openai.com/api-keys) (billing/credits required for API calls)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Setup
+
+1. **Clone and install**
+
+   ```bash
+   git clone <repo-url>
+   cd todo-ai-app
+   npm install
+   cd server && npm install && cd ..
+   ```
+
+2. **Configure the API key**
+
+   Copy the example env file and add your OpenAI key:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Edit `.env` and set `OPENAI_API_KEY` to your key. Do not commit `.env`.
+
+## Run
+
+**Option A – Frontend and backend together (recommended)**
+
+```bash
+npm run dev:all
+```
+
+- App: http://localhost:5173  
+- Backend: http://localhost:3001 (proxied via `/api`)
+
+**Option B – Separate terminals**
+
+```bash
+# Terminal 1 – backend
+npm run dev:server
+
+# Terminal 2 – frontend
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+## Scripts
+
+| Script        | Description                          |
+|---------------|--------------------------------------|
+| `npm run dev` | Start Vite dev server only           |
+| `npm run dev:server` | Start backend only (port 3001) |
+| `npm run dev:all`    | Start backend + Vite together       |
+| `npm run build`      | Build for production                 |
+| `npm run preview`    | Preview production build             |
+
+## License
+
+MIT
